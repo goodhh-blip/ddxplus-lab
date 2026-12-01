@@ -180,8 +180,8 @@ meta、features、diseases、train 和 test。每条原始记录为：</p>
 <pre class="text"><code>[年龄, 性别编码, 疾病索引, 证据位掩码]</code></pre>
 <p>处理方式：</p>
 <ul>
-<li>用位运算从掩码中读取 16 个二元证据： ~<del>text (mask &gt;&gt; bit)
-&amp; 1</del>~</li>
+<li>用位运算从掩码中读取 16
+个二元证据：<code>(mask &gt;&gt; bit) &amp; 1</code></li>
 <li>将连续年龄划分为四个区间：未成年、18–39、40–64、65+；</li>
 <li>性别按课程约定：0 表示女，1 表示男；</li>
 <li>疾病索引从 0 开始，对应 5 种疾病；</li>
