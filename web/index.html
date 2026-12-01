@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDXPlus 交互诊断工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div>
+        <h1>DDXPlus 交互诊断工作台</h1>
+        <p>贝叶斯网络 · ID3 决策树 · 本地推理</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="randomBtn" class="ghost">随机病例</button>
+      <button id="showBtn" class="ghost">显示答案</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="card cases">
+      <div class="section-head">
+        <h2>测试病例</h2>
+        <span id="caseCount">30 例</span>
+      </div>
+      <div id="caseList" class="case-list"></div>
+      <p class="hint">点击病例载入完整证据；之后可逐个改成“不知道”。</p>
+    </aside>
+
+    <section class="card center">
+      <div class="section-head">
+        <h2>证据</h2>
+        <span id="evidenceCount">已观测 0 / 16</span>
+      </div>
+      <div class="toolbar">
+        <button id="clearBtn">清空证据</button>
+        <button id="fullBtn">载入完整病例</button>
+        <button id="exportBtn">导出推理 JSON</button>
+      </div>
+      <div id="evidenceGrid" class="evidence-grid"></div>
+      <div class="demographics">
+        <label>年龄
+          <select id="ageSelect"></select>
+        </label>
+        <label>性别
+          <select id="sexSelect"></select>
+        </label>
+      </div>
+      <p class="hint">点击症状按钮循环切换：不知道 → 是 → 否。贝叶斯网络会把“不知道”边缘化；决策树遇到未知值会回退到当前节点多数类。</p>
+    </section>
+
+    <aside class="right">
+      <section class="card">
+        <div class="section-head">
+          <h2>贝叶斯后验</h2>
+          <span id="bnStatus">先验</span>
+        </div>
+        <div id="posterior" class="posterior"></div>
+        <div id="truth" class="truth">真实标签：点击“显示答案”</div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>决策树路径</h2>
+          <span id="treeStatus">—</span>
+        </div>
+        <div id="treePath" class="tree-path"></div>
+        <div id="treeResult" class="tree-result"></div>
+      </section>
+
+      <section class="card mini">
+        <div class="section-head"><h2>模型说明</h2></div>
+        <p>贝叶斯网络为星形结构：Disease → 16 个二元证据。后验按观测证据相乘并归一化；未观测变量不参与乘积。</p>
+        <p>决策树使用 ID3 信息增益，max_depth=4，min_leaf=8。缺失特征回退到当前节点多数类。</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer>仅用于课程实验与知识表达学习，不构成医疗建议或临床决策依据。</footer>
+
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

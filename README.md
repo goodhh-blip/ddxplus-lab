@@ -20,6 +20,11 @@ ddxplus-lab/
     run.py              # 命令行入口，生成 JSON/HTML 报告
   tests/
     test_models.py      # 核心正确性测试
+  web/                  # 自建交互诊断页
+    index.html
+    app.js
+    model.js
+    style.css
   screenshots/          # 运行截图
   report/
     实验报告.md
@@ -48,6 +53,28 @@ py -3 python-lab/run.py --case 156 --evaluate --html evaluation.html
 - missing.html：隐藏 E_123 后的变量消元与决策树回退
 - evaluation.html：1000 例测试集准确率与混淆矩阵
 
+## 交互诊断页
+
+双击或在浏览器打开：
+
+~~~text
+web/index.html
+~~~
+
+页面支持：
+
+- 选择 30 条测试病例；
+- 点击症状在“不知道 → 是 → 否”之间切换；
+- 实时查看贝叶斯后验、决策树路径和回退结果；
+- 显示真实标签；
+- 导出当前推理 JSON。
+
+如果修改了 Python 模型，可重新导出浏览器数据：
+
+~~~bash
+py -3 python-lab/export_web_model.py
+~~~
+
 ## 测试
 
 ~~~bash
@@ -72,7 +99,7 @@ py -3 tests/test_models.py
 
 ## GitHub
 
-仓库链接：[待填写]
+仓库链接：https://github.com/goodhh-blip/ddxplus-lab
 
 ## 说明
 
